@@ -594,7 +594,7 @@
     padding: 100px 0;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    
 }
 
 .section9 .text-box {
@@ -629,37 +629,49 @@
     color: #fff;
 }
 
-.section9 .contact-info {
-    width: 430px;
-    margin-left: 80px;
-    padding-left: 70px;
-    border-left: 1px solid #ddd;
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
+.section9 .group {
+    width: 700px;
 }
 
-.section9 .info-item {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+.section9 .group .box {
+    width: 100%;
+    margin-bottom: 12px;
 }
 
-.section9 .info-item i {
-    width: 30px;
-    font-size: 24px;
+.section9 .group input,
+.section9 .group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    background: #fff;
+    border-radius: 10px;
+}
+
+.section9 .group input {
+    height: 48px;
+    padding: 0 16px;
+}
+
+.section9 .group input::placeholder {
+    color: #333;
+}
+
+.section9 .group textarea {
+    height: 160px;
+    padding: 14px 16px;
+    resize: vertical;
+}
+
+.section9 .group button {
+    padding: 8px 25px;
+    background-color: #666;
     color: #fff;
-}
-
-.section9 .info-item a {
-    font-size: 20px;
-    color: #fff;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.section9 .info-item a:hover {
-    color: #888;
+    font-size: 14px;
+    border: none;
+    border-radius: 10px;
 }
 
 .section9 .footer-bottom {

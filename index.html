@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:image" content="https://webdesign-work.github.io/jsportfolio/img/thum.png">
     <title>JS PortFolio</title>
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/fullpage.js/dist/fullpage.min.css" />
+    <link rel="icon" href="img/femi.png">
     <link rel="stylesheet" href="com.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -354,20 +356,20 @@
                         지금까지 김재성의 포트폴리오였습니다. 감사합니다.
                     </p>
                 </div>
-                <div class="contact-info">
-                    <div class="info-item">
-                        <i class="fa-regular fa-envelope"></i>
-                        <a href="mailto:wotjd801916@naver.com">
-                            work240701@naver.com
-                        </a>
+                <form action="https://formspree.io/f/xdezdnqz" method="POST">
+                    <div class="group">
+                        <div class="box box1">
+                            <input type="text" placeholder="성함" name="name">
+                        </div>
+                        <div class="box box2">
+                            <input type="email" placeholder="(보내는분) 이메일" name="email">
+                        </div>
+                        <div class="box box3">
+                            <textarea name="문의내용"></textarea>
+                        </div>
+                        <button type="submit">보내기</button>
                     </div>
-                    <div class="info-item">
-                        <i class="fa-solid fa-phone"></i>
-                        <a href="tel:01083400950">
-                            010-8340-0950
-                        </a>
-                    </div>
-                </div>
+                </form>
             </div>
             <div class="footer-bottom">
                 <p>© 2026. JS Portfolio. All rights reserved.</p>

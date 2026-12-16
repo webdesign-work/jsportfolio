@@ -52,3 +52,105 @@ $('.pop .bg').click(function () {
 $('.pop .x-btn').click(function () {
     $('.pop').hide()
 })
+
+// 그래픽 디자인 이미지 확대 - sns
+$('.gr-section2 .item .sns1').click(function(){
+    $('.pop-sns1').show()
+    
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section2 .item .sns2').click(function(){
+    $('.pop-sns2').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section2 .item .sns3').click(function(){
+    $('.pop-sns3').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section2 .item .sns4').click(function(){
+    $('.pop-sns4').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section2 .item .sns5').click(function(){
+    $('.pop-sns5').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+// 그래픽 디자인 이미지 확대 - 포스터
+$('.gr-section3 .item .po1').click(function(){
+    $('.pop-po1').show()
+    
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section3 .item .po2').click(function(){
+    $('.pop-po2').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section3 .item .po3').click(function(){
+    $('.pop-po3').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section3 .item .po4').click(function(){
+    $('.pop-po4').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+// 그래픽 디자인 이미지 확대 - 포스터
+$('.gr-section4 .item .card1').click(function(){
+    $('.pop-card1').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section4 .item .card2').click(function(){
+    $('.pop-card2').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
