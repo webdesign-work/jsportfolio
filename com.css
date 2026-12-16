@@ -1,0 +1,105 @@
+/* 폰트연결 */
+@import url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css');
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css');
+
+/* 공통 */
+* {position: relative; margin: 0; padding: 0;}
+body {font-family: 'SUIT Variable', sans-serif;}
+a {color: inherit; text-decoration: none; display: inline-flex;}
+li {list-style: none;}
+img {display: block;}
+.btn {padding: 8px 16px; border: 1px solid #666; border-radius: 40px;}
+.fp-watermark {display: none;}
+
+/* 섹션 공통 */
+.section .icon-group {display: flex; align-items: center; gap: 10px; margin-bottom: 20px;}
+.section .icon-group img {width: 20px; height: 20px; object-fit: cover;}
+
+
+/* 폰트규칙 */
+h1 {font-size: 200px; font-weight: 400; opacity: 0.9; text-transform: uppercase;}
+h1 b {font-weight: 900;}
+h2 {font-size: 70px; font-weight: 100; text-transform: uppercase;}
+h6 {font-size: 16px; font-weight: 700; text-transform: uppercase;}
+p {font-size: 14px; line-height: 22px; opacity: 0.6;}
+
+/* 헤더 */
+header {
+    width: 100%;
+    height: 70px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+header h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+header .menu {
+    text-transform: uppercase;
+    display: flex;
+    gap: 20px;
+}
+
+header .menu a {white-space: nowrap;}
+
+header.bk {
+    color: #333;
+    background-color: #fff;
+}
+
+/* 팝업 */
+.pop {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    z-index: 999; 
+    width: 100%; 
+    height: 100%; 
+    display: none;
+}
+
+.pop .bg {
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.pop .cont {
+    position: absolute; 
+    top: 0; 
+    left: 50%; 
+    transform: translate(-50%,0); 
+    width: 800px; 
+    height: 100%; 
+    overflow: auto;
+}
+
+.pop .cont img {width: 100%; display: block;}
+
+.pop .x-btn {
+    position: absolute;
+    right: 26%;
+    top: 15px;
+    z-index: 999;
+    font-size: 30px;
+    color: #fff;
+    cursor: pointer;
+}
