@@ -108,6 +108,24 @@ header.bk {
     position: absolute;
     top: 50%;
     left: 50%;
+    transform: translate(-50%,-25%);
+    width: 600px;
+    height: 100%
+}
+
+.pop .gr-45cont {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-45%);
+    width: 600px;
+    height: 100%
+}
+
+.pop .gr-50cont {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     transform: translate(-50%,-50%);
     width: 600px;
     height: 100%
