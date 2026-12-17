@@ -206,25 +206,25 @@
 }
 
 /* 섹션5 */
-.section5 {
+.gr-section5 {
     background-image: url(img/body/background.png);
     background-repeat: no-repeat;
     background-size: cover;
 }
 
-.section5 .section-title {
+.gr-section5 .section-title {
     color: #333;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.section5 .section-title h2 {
+.gr-section5 .section-title h2 {
     font-weight: 700;
     font-size: 50px;
 }
 
-.section5 .container {
+.gr-section5 .container {
     max-width: 1600px;
     width: 90%;
     margin: 0 auto;
@@ -234,22 +234,23 @@
     gap: 20px;
 }
 
-.section5 .item {
+.gr-section5 .item {
     margin-top: 30px;
 }
 
-.section5 .item .img-box {
+.gr-section5 .item .img-box {
     width: 400px;
     height: auto;
 }
 
-.section5 .item .img-box img {
+.gr-section5 .item .img-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    cursor: pointer;
 }
 
-.section5 .item .text-box {
+.gr-section5 .item .text-box {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -257,7 +258,7 @@
     margin-top: 20px;
 }
 
-.section5 .item .text-box img {
+.gr-section5 .item .text-box img {
     width: 20px;
     height: 20px;
 }

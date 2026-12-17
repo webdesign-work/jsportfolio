@@ -154,3 +154,31 @@ $('.gr-section4 .item .card2').click(function(){
         wh.stopPropagation()
     })
 })
+
+// 그래픽 디자인 이미지 확대 - 디테일
+$('.gr-section5 .item .de1').click(function(){
+    $('.pop-de1').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section5 .item .de2').click(function(){
+    $('.pop-de2').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
+
+$('.gr-section5 .item .de3').click(function(){
+    $('.pop-de3').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
