@@ -173,3 +173,12 @@ $('.gr-section6 .item .de3').click(function(){
         wh.stopPropagation()
     })
 })
+
+$('.gr-section6 .item .de4').click(function(){
+    $('.pop-de4').show()
+
+    $('body').on('mousewheel', function(wh){
+        wh.preventDefault() 
+        wh.stopPropagation()
+    })
+})
