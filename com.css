@@ -33,7 +33,7 @@ header {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 10;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -108,8 +108,8 @@ header.bk {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%,-25%);
-    width: 600px;
+    transform: translate(-50%,-42%);
+    width: 800px;
     height: 100%
 }
 

@@ -1,6 +1,17 @@
+/* fullpage.js 제거 시 기존 섹션 크기·정렬 유지 */
+#page-content .section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
 /* 섹션1 */
 .section1 {
-    align-items: center; 
+    align-items: center;
     background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url(img/body/gr-test.png);
     background-repeat: no-repeat;
     background-size: cover;
@@ -18,8 +29,8 @@
 }
 
 .section1 .text2 {
-    display: flex; 
-    flex-wrap: wrap; 
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     column-gap: 10px;
     row-gap: 12px;
@@ -37,255 +48,182 @@
 
 /* 섹션2 */
 .section2 {
-    padding: 80px;
+    min-height: 100vh;
+    height: auto;
+    padding: 100px 80px 80px;
     background-image: url(img/body/background.png);
     background-repeat: no-repeat;
     background-size: cover;
+    box-sizing: border-box;
 }
 
 .section2 .container {
-    height: 100%;
+    min-height: calc(100vh - 180px);
+    height: auto;
     box-sizing: border-box;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(4,1fr);
-    grid-template-rows: 50% 50%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
     gap: 20px;
     color: #333;
 }
 
 .section2 .item {
+    position: relative;
     background-color: #fff;
     border-radius: 20px;
     padding: 30px;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .section2 .item1 {
     grid-column: 2 span;
     grid-row: 2 span;
     display: flex;
-    align-items: end;
-    font-size: 100px;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
 }
 
 .section2 .item1 .img-box {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-60%,-70%);
+    position: static;
+    transform: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+.section2 .item1 .img-box img {
+    max-width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.section2 .item1 .text-box {
+    width: 100%;
 }
 
 .section2 .item h1 {font-size: 25px; font-weight: 700; margin-bottom: 20px;}
-
-.section2 .item h6 {font-weight: 100;}
-
+.section2 .item h6 {font-weight: 100; font-size: 14px;}
 .section2 .item3 h6 {font-size: 12px;}
-
 .section2 .item4 h6 {font-size: 12px;}
+.section2 .item p {opacity: 1; font-size: 16px; margin: 0;}
+.section2 .item h4 {font-size: 16px; margin: 0;}
 
-.section2 .item p {opacity: 1;}
-
-.section2 .item h4 {font-size: 16px;}
-
-.section2 .item1 .up {display: flex; align-items: center; gap: 40px; margin-bottom: 20px;}
-
+.section2 .item1 .up {display: flex; align-items: center; gap: 40px; margin-bottom: 16px;}
 .section2 .item1 .down {display: flex; align-items: center; gap: 40px;}
+.section2 .item1 .up p,
+.section2 .item1 .down p {font-size: 18px; font-weight: 600;}
 
 .section2 .item2 {grid-column: 2 span;}
-
-.section2 .item2 .box {display: grid; grid-template-columns: 1fr 1fr; gap: 50px;}
-
-.section2 .box .sk {display: flex; align-items: center; gap: 20px;}
-
+.section2 .item2 .box {display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px;}
+.section2 .box .sk {display: flex; align-items: center; gap: 16px;}
+.section2 .sk img {width: 30px; height: 30px; object-fit: contain;}
 .section2 .sk .big {width: 30px; height: 30px; object-fit: cover;}
 
-.section2 .item3 .text2 {display: flex; flex-direction: column; gap: 20px;}
+.section2 .item3 .text2 {display: flex; flex-direction: column; gap: 18px;}
+.section2 .item4 .text2 {display: flex; flex-direction: column; gap: 18px;}
 
-.section2 .item4 .text2 {display: flex; flex-direction: column; gap: 20px;}
-
-@media (max-width:1000px){
+@media (max-width: 1000px) {
     .section2 {height: auto !important; display: block; padding: 30px; min-height: auto !important;}
-    .section2 .container {grid-template-columns: 1fr; grid-template-rows: auto; height: auto;}
-    .section2 .item {grid-template-columns: auto; grid-row: auto;}
+    .section2 .container {grid-template-columns: 1fr; grid-template-rows: auto; height: auto; min-height: auto;}
+    .section2 .item {grid-column: auto !important; grid-row: auto !important;}
 }
 
-/* 섹션3 */
-.gr-section3 {
+/* 3~6섹션 래퍼 & 왼쪽 고정 사이드바 */
+.graphic-wrap {
+    position: relative;
+    display: flex;
+    align-items: stretch;
     background-image: url(img/body/background.png);
     background-repeat: no-repeat;
     background-size: cover;
 }
 
-.gr-section3 .section-title {
-    color: #333;
+.side-nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 180px;
+    flex-shrink: 0;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    z-index: 10; /* 상단 header보다 낮게 유지 */
 }
 
-.gr-section3 .section-title h2 {
+/* 팝업 열렸을 때 html/body overflow: hidden으로 sticky 기준이 깨지며 위로 올라가는 현상 방지 */
+body.pop-open .side-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 10;
+}
+
+body.pop-open .graphic-sections {
+    margin-left: 180px;
+}
+
+.side-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.side-nav a {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 15px;
     font-weight: 700;
-    font-size: 50px;
+    letter-spacing: 0.05em;
+    color: #555;
+    text-decoration: none;
+    transition: all 0.2s ease;
 }
 
-.gr-section3 .container {
-    max-width: 1600px;
-    width: 90%;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
+.side-nav a:hover,
+.side-nav a.active {
+    background: #222;
+    color: #fff;
 }
 
-.gr-section3 .item {margin-top: 30px;}
-
-.gr-section3 .item .img-box {
-    width: 300px;
-    height: 300px;
+.graphic-sections {
+    flex: 1;
+    min-width: 0;
 }
 
-.gr-section3 .item .img-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    cursor: pointer;
-}
-
-.gr-section3 .item .text-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.gr-section3 .item .text-box img {
-    width: 20px;
-    height: 20px;
-}
-
-/* 섹션4 */
-.gr-section4 {
-    background-image: url(img/body/background.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-.gr-section4 .section-title {
-    color: #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.gr-section4 .section-title h2 {
-    font-weight: 700;
-    font-size: 50px;
-}
-
-.gr-section4 .container {
-    max-width: 1600px;
-    width: 90%;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-.gr-section4 .item {margin-top: 30px;}
-
-.gr-section4 .item .img-box {
-    width: 300px;
-    height: auto;
-}
-
-.gr-section4 .item .img-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    cursor: pointer;
-}
-
-.gr-section4 .item .text-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.gr-section4 .item .text-box img {
-    width: 20px;
-    height: 20px;
-}
-
-/* 섹션5 */
-.gr-section5 {
-    background-image: url(img/body/background.png);
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-
-.gr-section5 .section-title {
-    color: #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.gr-section5 .section-title h2 {
-    font-weight: 700;
-    font-size: 50px;
-}
-
-.gr-section5 .container {
-    max-width: 1600px;
-    width: 90%;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-.gr-section5 .item {
-    margin-top: 30px;
-}
-
-.gr-section5 .item .img-box {
-    width: 400px;
-    height: auto;
-}
-
-.gr-section5 .item .img-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    cursor: pointer;
-}
-
-.gr-section5 .item .text-box {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.gr-section5 .item .text-box img {
-    width: 20px;
-    height: 20px;
-}
-
-/* 섹션6 */
+/* 섹션3~6 공통 */
+.gr-section3,
+.gr-section4,
+.gr-section5,
 .gr-section6 {
+    scroll-margin-top: 80px;
     background-image: url(img/body/background.png);
     background-repeat: no-repeat;
     background-size: cover;
+    padding-top: 120px;
+    padding-bottom: 120px;
 }
 
+.gr-section3 .section-title,
+.gr-section4 .section-title,
+.gr-section5 .section-title,
 .gr-section6 .section-title {
     color: #333;
     display: flex;
@@ -293,11 +231,18 @@
     justify-content: center;
 }
 
+.gr-section3 .section-title h2,
+.gr-section4 .section-title h2,
+.gr-section5 .section-title h2,
 .gr-section6 .section-title h2 {
     font-weight: 700;
     font-size: 50px;
+    text-transform: uppercase;
 }
 
+.gr-section3 .container,
+.gr-section4 .container,
+.gr-section5 .container,
 .gr-section6 .container {
     max-width: 1600px;
     width: 90%;
@@ -305,18 +250,30 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 20px;
 }
 
+.gr-section3 .item,
+.gr-section4 .item,
+.gr-section5 .item,
 .gr-section6 .item {
     margin-top: 30px;
 }
 
-.gr-section6 .item .img-box {
-    width: 400px;
-    height: auto;
+/* 섹션3 높이/크기 균형 맞추기 */
+.gr-section3 {
+    min-height: auto;
+    padding: 90px 0;
 }
+.gr-section3 .item .img-box {width: 300px; height: auto;}
+.gr-section4 .item .img-box {width: 300px; height: auto;}
+.gr-section5 .item .img-box {width: 400px; height: auto;}
+.gr-section6 .item .img-box {width: 400px; height: auto;}
 
+.gr-section3 .item .img-box img,
+.gr-section4 .item .img-box img,
+.gr-section5 .item .img-box img,
 .gr-section6 .item .img-box img {
     width: 100%;
     height: 100%;
@@ -324,6 +281,9 @@
     cursor: pointer;
 }
 
+.gr-section3 .item .text-box,
+.gr-section4 .item .text-box,
+.gr-section5 .item .text-box,
 .gr-section6 .item .text-box {
     display: flex;
     align-items: center;
@@ -332,9 +292,28 @@
     margin-top: 20px;
 }
 
+.gr-section3 .item .text-box h6,
+.gr-section4 .item .text-box h6,
+.gr-section5 .item .text-box h6,
+.gr-section6 .item .text-box h6 {
+    color: #333;
+    margin: 0;
+}
+
+.gr-section3 .item .text-box img,
+.gr-section4 .item .text-box img,
+.gr-section5 .item .text-box img,
 .gr-section6 .item .text-box img {
     width: 20px;
     height: 20px;
+}
+
+/* 섹션6만 그리드로 한 줄에 2개씩 배치 (기존 수정사항 유지) */
+.gr-section6 .container {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+    gap: 40px 24px;
 }
 
 /* 섹션7 */
@@ -347,101 +326,28 @@
     background-size: cover;
 }
 
-.section7 .container {
-    width: 90%;
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 100px 0;
-    display: flex;
-    justify-content: space-between;
-}
-
-.section7 .text-box {
-    flex: 1;
-}
-
-.section7 .contact-label {
-    display: block;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 6px;
-    color: #fff;
-    margin-bottom: 15px;
-}
-
-.section7 .text-box h2 {
-    font-size: 90px;
-    font-weight: 700;
-    letter-spacing: -4px;
-    margin: 0 0 30px;
-}
-
-.section7 .text-box h3 {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 20px;
-}
-
-.section7 .text-box p {
-    font-size: 17px;
-    line-height: 1.8;
-    color: #fff;
-}
-
-.section7 .group {
-    width: 700px;
-}
-
-.section7 .group .box {
-    width: 100%;
-    margin-bottom: 12px;
-}
-
+.section7 .container {width: 90%; max-width: 1600px; margin: 0 auto; padding: 100px 0; display: flex; justify-content: space-between;}
+.section7 .text-box {flex: 1;}
+.section7 .contact-label {display: block; font-size: 16px; font-weight: 500; letter-spacing: 6px; color: #fff; margin-bottom: 15px;}
+.section7 .text-box h2 {font-size: 90px; font-weight: 700; letter-spacing: -4px; margin: 0 0 30px;}
+.section7 .text-box h3 {font-size: 24px; font-weight: 600; margin-bottom: 20px;}
+.section7 .text-box p {font-size: 17px; line-height: 1.8; color: #fff;}
+.section7 .group {width: 700px;}
+.section7 .group .box {width: 100%; margin-bottom: 12px;}
 .section7 .group input,
-.section7 .group textarea {
-    width: 100%;
-    box-sizing: border-box;
-    border: none;
-    outline: none;
-    font-size: 16px;
-    color: #333;
-    background: #fff;
-    border-radius: 10px;
-}
+.section7 .group textarea {width: 100%; box-sizing: border-box; border: none; outline: none; font-size: 16px; color: #333; background: #fff; border-radius: 10px;}
+.section7 .group input {height: 48px; padding: 0 16px;}
+.section7 .group input::placeholder {color: #333;}
+.section7 .group textarea {height: 160px; padding: 14px 16px; resize: vertical;}
+.section7 .group button {padding: 8px 25px; background-color: #666; color: #fff; font-size: 14px; border: none; border-radius: 10px;}
+.section7 .footer-bottom {width: 90%; max-width: 1600px; margin: 0 auto; padding: 30px 0; border-top: 1px solid #ddd;}
+.section7 .footer-bottom p {font-size: 14px; color: #fff;}
 
-.section7 .group input {
-    height: 48px;
-    padding: 0 16px;
+/* 팝업 내부 스크롤만 허용 및 사이드바 가시성 유지 */
+.pop {
+    z-index: 120;
 }
-
-.section7 .group input::placeholder {
-    color: #333;
-}
-
-.section7 .group textarea {
-    height: 160px;
-    padding: 14px 16px;
-    resize: vertical;
-}
-
-.section7 .group button {
-    padding: 8px 25px;
-    background-color: #666;
-    color: #fff;
-    font-size: 14px;
-    border: none;
-    border-radius: 10px;
-}
-
-.section7 .footer-bottom {
-    width: 90%;
-    max-width: 1600px;
-    margin: 0 auto;
-    padding: 30px 0;
-    border-top: 1px solid #ddd;
-}
-
-.section7 .footer-bottom p {
-    font-size: 14px;
-    color: #fff;
+.pop .cont {
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
