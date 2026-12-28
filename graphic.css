@@ -48,92 +48,76 @@
 
 /* 섹션2 */
 .section2 {
-    min-height: 100vh;
-    height: auto;
-    padding: 100px 80px 80px;
+    padding: 80px;
     background-image: url(img/body/background.png);
     background-repeat: no-repeat;
     background-size: cover;
-    box-sizing: border-box;
 }
 
 .section2 .container {
-    min-height: calc(100vh - 180px);
-    height: auto;
+    height: 100%;
     box-sizing: border-box;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: auto auto;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: 50% 50%;
     gap: 20px;
     color: #333;
 }
 
 .section2 .item {
-    position: relative;
     background-color: #fff;
     border-radius: 20px;
     padding: 30px;
-    box-sizing: border-box;
-    overflow: hidden;
 }
 
 .section2 .item1 {
     grid-column: 2 span;
     grid-row: 2 span;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 24px;
+    align-items: end;
+    font-size: 100px;
 }
 
 .section2 .item1 .img-box {
-    position: static;
-    transform: none;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1;
-}
-
-.section2 .item1 .img-box img {
-    max-width: 100%;
-    max-height: 360px;
-    object-fit: contain;
-    border-radius: 12px;
-}
-
-.section2 .item1 .text-box {
-    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-60%,-70%);
 }
 
 .section2 .item h1 {font-size: 25px; font-weight: 700; margin-bottom: 20px;}
-.section2 .item h6 {font-weight: 100; font-size: 14px;}
-.section2 .item3 h6 {font-size: 12px;}
-.section2 .item4 h6 {font-size: 12px;}
-.section2 .item p {opacity: 1; font-size: 16px; margin: 0;}
-.section2 .item h4 {font-size: 16px; margin: 0;}
 
-.section2 .item1 .up {display: flex; align-items: center; gap: 40px; margin-bottom: 16px;}
+.section2 .item h6 {font-weight: 100;}
+
+.section2 .item3 h6 {font-size: 12px;}
+
+.section2 .item4 h6 {font-size: 12px;}
+
+.section2 .item p {opacity: 1;}
+
+.section2 .item h4 {font-size: 16px;}
+
+.section2 .item1 .up {display: flex; align-items: center; gap: 40px; margin-bottom: 20px;}
+
 .section2 .item1 .down {display: flex; align-items: center; gap: 40px;}
-.section2 .item1 .up p,
-.section2 .item1 .down p {font-size: 18px; font-weight: 600;}
 
 .section2 .item2 {grid-column: 2 span;}
-.section2 .item2 .box {display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px;}
-.section2 .box .sk {display: flex; align-items: center; gap: 16px;}
-.section2 .sk img {width: 30px; height: 30px; object-fit: contain;}
+
+.section2 .item2 .box {display: grid; grid-template-columns: 1fr 1fr; gap: 50px;}
+
+.section2 .box .sk {display: flex; align-items: center; gap: 20px;}
+
 .section2 .sk .big {width: 30px; height: 30px; object-fit: cover;}
 
-.section2 .item3 .text2 {display: flex; flex-direction: column; gap: 18px;}
-.section2 .item4 .text2 {display: flex; flex-direction: column; gap: 18px;}
+.section2 .item3 .text2 {display: flex; flex-direction: column; gap: 20px;}
 
-@media (max-width: 1000px) {
+.section2 .item4 .text2 {display: flex; flex-direction: column; gap: 20px;}
+
+@media (max-width:1000px){
     .section2 {height: auto !important; display: block; padding: 30px; min-height: auto !important;}
-    .section2 .container {grid-template-columns: 1fr; grid-template-rows: auto; height: auto; min-height: auto;}
-    .section2 .item {grid-column: auto !important; grid-row: auto !important;}
+    .section2 .container {grid-template-columns: 1fr; grid-template-rows: auto; height: auto;}
+    .section2 .item {grid-template-columns: auto; grid-row: auto;}
 }
 
 /* 3~6섹션 래퍼 & 왼쪽 고정 사이드바 */
